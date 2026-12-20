@@ -22,6 +22,7 @@
       "opt/kilimanjaro/bin/kilimanjaro-network-monitor",
       "opt/kilimanjaro/bin/netparse.py",
       "usr/bin/kilimanjaro-welcome",
+      "usr/bin/kilimanjaro-network-monitor",
       "usr/share/applications/org.kilimanjaro.Meet.desktop",
       "usr/share/applications/org.kilimanjaro.Teams.desktop",
       "usr/share/applications/org.kilimanjaro.Welcome.desktop",

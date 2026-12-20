@@ -42,7 +42,7 @@ Exit gate status:
 - [ ] verify screen reader, magnifier and on-screen keyboard
 - [ ] verify `fwupdmgr get-devices` sees the firmware on a physical machine
 - [ ] verify an SMB and an NFS share are reachable from Dolphin
-- [ ] decide and qualify the NVIDIA driver position (firmware-only today)
+- [ ] qualify the shipped NVIDIA proprietary driver on physical hardware
 - [ ] package and validate ASUS ROG Control Center on supported ASUS models before inclusion
 
 ## Milestone 1 Installable development image

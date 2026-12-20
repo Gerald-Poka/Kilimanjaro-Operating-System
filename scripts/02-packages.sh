@@ -85,11 +85,11 @@ cat > "$ROOTFS_DIR/etc/apt/apt.conf.d/99-kilimanjaro-default-release" <<EOF
 APT::Default-Release "$DEBIAN_SUITE";
 EOF
 
-# Steam and wine32 have no installation candidate on an amd64-only system, so
-# 32-bit support is a hard requirement of the gaming pillar rather than an
-# optimisation. This must run before the index refresh below, or the i386
-# indexes are never fetched and the install fails later with a confusing
-# "no installation candidate" error.
+# steam-installer, wine32 and the 32-bit Mesa libraries have no installation
+# candidate on an amd64-only system, so 32-bit support is a hard requirement
+# of the gaming pillar rather than an optimisation. This must run before the
+# index refresh below, or the i386 indexes are never fetched and the install
+# fails later with a confusing "no installation candidate" error.
 if ! in_chroot dpkg --print-foreign-architectures | grep -qx i386; then
   log 'Enabling i386 multiarch for Steam and 32-bit Wine titles'
   in_chroot dpkg --add-architecture i386

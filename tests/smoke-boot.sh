@@ -56,13 +56,91 @@ install -d -m 0755 "$report_dir"
 
 machine_options=(-machine pc)
 firmware_options=()
-vga=virtio
+vga=${SMOKE_VGA:-}
+if [[ -z "$vga" ]]; then
+  if qemu-system-x86_64 -vga help 2>&1 | grep -qw virtio; then
+    vga=virtio
+  else
+    vga=std
+  fi
+fi
 case ${SMOKE_FIRMWARE:-bios} in
   bios) ;;
+  uefi)
+    ovmf_code=${OVMF_CODE:-}
+    ovmf_vars=${OVMF_VARS_TEMPLATE:-}
+    if [[ -z "$ovmf_code" ]]; then
+      for candidate in \
+        /usr/share/edk2/ovmf/OVMF_CODE.fd \
+        /usr/share/OVMF/OVMF_CODE.fd \
+        /usr/share/edk2/x64/OVMF_CODE.4m.fd \
+        /usr/share/edk2-ovmf/x64/OVMF_CODE.4m.fd \
+        /usr/share/OVMF/x64/OVMF_CODE.4m.fd \
+        /usr/share/edk2/OVMF_CODE_4M.fd; do
+        if [[ -r "$candidate" ]]; then
+          ovmf_code=$candidate
+          break
+        fi
+      done
+    fi
+    if [[ -z "$ovmf_vars" ]]; then
+      for candidate in \
+        /usr/share/edk2/ovmf/OVMF_VARS.fd \
+        /usr/share/OVMF/OVMF_VARS.fd \
+        /usr/share/edk2/x64/OVMF_VARS.4m.fd \
+        /usr/share/edk2-ovmf/x64/OVMF_VARS.4m.fd \
+        /usr/share/OVMF/x64/OVMF_VARS.4m.fd \
+        /usr/share/edk2/OVMF_VARS_4M.fd; do
+        if [[ -r "$candidate" ]]; then
+          ovmf_vars=$candidate
+          break
+        fi
+      done
+    fi
+    [[ -n "$ovmf_code" && -r "$ovmf_code" && -n "$ovmf_vars" && -r "$ovmf_vars" ]] || {
+      printf 'FAIL: UEFI firmware was not found. Install OVMF or set OVMF_CODE.\n' >&2
+      exit 1
+    }
+    cp "$ovmf_vars" "$serial_dir/OVMF_VARS.fd"
+    # Optical UEFI needs Q35 AHCI. USB UEFI on this Q35+XHCI combination can
+    # stall in firmware, while the legacy PC chipset reaches Plasma.
+    if [[ "$boot_media" == usb ]]; then
+      machine_options=(-machine pc)
+    else
+      machine_options=(-machine q35)
+    fi
+    firmware_options=(-drive "if=pflash,format=raw,readonly=on,file=$ovmf_code"
+      -drive "if=pflash,format=raw,file=$serial_dir/OVMF_VARS.fd")
+    vga=std
+    ;;
   secureboot)
-    ovmf_code=${OVMF_CODE:-/usr/share/edk2/ovmf/OVMF_CODE.secboot.fd}
-    ovmf_vars=${OVMF_VARS_TEMPLATE:-/usr/share/edk2/ovmf/OVMF_VARS.secboot.fd}
-    [[ -r "$ovmf_code" && -r "$ovmf_vars" ]] || {
+    ovmf_code=${OVMF_CODE:-}
+    ovmf_vars=${OVMF_VARS_TEMPLATE:-}
+    if [[ -z "$ovmf_code" ]]; then
+      for candidate in \
+        /usr/share/edk2/ovmf/OVMF_CODE.secboot.fd \
+        /usr/share/edk2/x64/OVMF_CODE.secboot.4m.fd \
+        /usr/share/edk2-ovmf/x64/OVMF_CODE.secboot.4m.fd \
+        /usr/share/OVMF/x64/OVMF_CODE.secboot.4m.fd; do
+        if [[ -r "$candidate" ]]; then
+          ovmf_code=$candidate
+          break
+        fi
+      done
+    fi
+    if [[ -z "$ovmf_vars" ]]; then
+      for candidate in \
+        /usr/share/edk2/ovmf/OVMF_VARS.secboot.fd \
+        /usr/share/edk2/x64/OVMF_VARS.secboot.4m.fd \
+        /usr/share/edk2/x64/OVMF_VARS.4m.fd \
+        /usr/share/edk2/OVMF_VARS_4M.fd; do
+        if [[ -r "$candidate" ]]; then
+          ovmf_vars=$candidate
+          break
+        fi
+      done
+    fi
+    [[ -n "$ovmf_code" && -r "$ovmf_code" && -n "$ovmf_vars" && -r "$ovmf_vars" ]] || {
       printf 'FAIL: supply enrolled-key OVMF_CODE and OVMF_VARS_TEMPLATE for Secure Boot\n' >&2
       exit 1
     }
@@ -72,7 +150,7 @@ case ${SMOKE_FIRMWARE:-bios} in
       -drive "if=pflash,format=raw,file=$serial_dir/OVMF_VARS.fd")
     vga=std
     ;;
-  *) printf 'FAIL: SMOKE_FIRMWARE must be bios or secureboot\n' >&2; exit 1 ;;
+  *) printf 'FAIL: SMOKE_FIRMWARE must be bios, uefi or secureboot\n' >&2; exit 1 ;;
 esac
 
 acceleration=(-accel tcg,thread=multi -cpu max)
@@ -102,6 +180,29 @@ qemu-system-x86_64 \
   -no-reboot \
   >"$report_dir/smoke-qemu.log" 2>&1 &
 qemu_pid=$!
+
+# OVMF can stall if a serial client attaches while firmware is still handing
+# off the USB or optical boot image. Wait until the live getty is up, then
+# probe the desktop. BIOS guests tolerate an immediate serial connection.
+if [[ ${SMOKE_FIRMWARE:-bios} != bios ]]; then
+  deadline=$((SECONDS + timeout_seconds))
+  while (( SECONDS < deadline )); do
+    if grep -q 'login:' "$log_path"; then
+      break
+    fi
+    if ! kill -0 "$qemu_pid" 2>/dev/null; then
+      printf 'FAIL: UEFI VM exited before the serial login prompt\n' >&2
+      tail -n 60 "$log_path" >&2
+      exit 1
+    fi
+    sleep 1
+  done
+  if ! grep -q 'login:' "$log_path"; then
+    printf 'FAIL: UEFI guest did not reach the serial login prompt\n' >&2
+    tail -n 60 "$log_path" >&2
+    exit 1
+  fi
+fi
 
 if python3 "$ROOT_DIR/tests/guest-boot-probe.py" "$serial_dir/serial.sock" "$LIVE_USERNAME" "$timeout_seconds" "${SMOKE_FIRMWARE:-bios}"; then
   printf 'Log: %s\n' "$log_path"

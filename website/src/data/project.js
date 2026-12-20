@@ -3,14 +3,15 @@ export const repositoryUrl =
 
 export const readiness = {
   version: "0.1.0",
-  updated: "30 September 2026",
-  sha256: "8ddb15abc7570273bfec077da6cacf1c67249803d2d747072e6e28cf9d4a9589",
+  updated: "20 December 2026",
+  sha256: "1119dac8c8c290285fa81ef8fd354faedd823f27072611afea2fd443d3f4556f",
   notice:
-    "This page describes the ISO with the checksum above. Source corrections made after that ISO was built are not in it yet.",
+    "This page describes the ISO with the checksum above. Physical installation and hardware qualification remain pending.",
   passed: [
     "BIOS optical live boot: graphical target, SDDM and Plasma running.",
     "BIOS virtual USB live boot: graphical target, SDDM and Plasma running.",
-    "UEFI virtual USB live boot (software emulation): Secure Boot enabled and desktop services running.",
+    "UEFI optical live boot: graphical target, SDDM and Plasma running.",
+    "UEFI virtual USB live boot: graphical target, SDDM and Plasma running.",
     "ISO checksum, embedded package baseline and signed boot-image inspection.",
     "Six release-signing regression tests using disposable test keys.",
     "Signed local APT base-package installation and upgrade; edited configuration preserved; tampered, unsigned and expired updates rejected.",

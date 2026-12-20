@@ -25,4 +25,4 @@ disable ModemManager.service
 # explicit decision by the site administrator.
 disable ssh.service
 
-# Scanning is on demand via the simple-scan front end; no service needed.
+# Scanning is on demand via simple-scan; no background service is required.

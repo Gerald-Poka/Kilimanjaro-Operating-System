@@ -17,7 +17,7 @@ panel.addWidget("org.kde.plasma.kickoff");
 
 var tasks = panel.addWidget("org.kde.plasma.icontasks");
 tasks.currentConfigGroup = ["General"];
-tasks.writeConfig("launchers", "applications:calamares-install-debian.desktop,applications:org.kde.dolphin.desktop,applications:firefox-esr.desktop,applications:libreoffice-startcenter.desktop,applications:org.kde.konsole.desktop");
+tasks.writeConfig("launchers", "applications:org.kde.dolphin.desktop,applications:firefox-esr.desktop,applications:libreoffice-startcenter.desktop,applications:org.kde.konsole.desktop");
 
 panel.addWidget("org.kde.plasma.marginsseparator");
 panel.addWidget("org.kde.plasma.systemtray");

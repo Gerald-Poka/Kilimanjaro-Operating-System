@@ -136,7 +136,8 @@ chmod 0755 \
   "$ROOTFS_DIR/opt/kilimanjaro/bin/kilimanjaro-network-monitor" \
   "$ROOTFS_DIR/opt/kilimanjaro/bin/kilimanjaro-software" \
   "$ROOTFS_DIR/opt/kilimanjaro/welcome/kilimanjaro_welcome.py" \
-  "$ROOTFS_DIR/usr/bin/kilimanjaro-welcome"
+  "$ROOTFS_DIR/usr/bin/kilimanjaro-welcome" \
+  "$ROOTFS_DIR/usr/bin/kilimanjaro-network-monitor"
 
 sed -i 's/^ENABLED=.*/ENABLED=yes/' "$ROOTFS_DIR/etc/ufw/ufw.conf"
 

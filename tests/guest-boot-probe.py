@@ -18,6 +18,10 @@ while time.monotonic() < deadline:
 else:
     raise SystemExit('FAIL: VM serial console unavailable')
 
+# If the smoke test waited for the login prompt before attaching, getty will
+# not reprint it until it receives a newline.
+sock.sendall(b'\n')
+
 buffer = ''
 logged_in = False
 next_probe = time.monotonic() + 10

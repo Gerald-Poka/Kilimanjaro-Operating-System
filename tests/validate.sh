@@ -53,7 +53,8 @@ for script in \
   overlay/opt/kilimanjaro/bin/kilimanjaro-firstboot \
   overlay/opt/kilimanjaro/bin/kilimanjaro-netmeter \
   overlay/opt/kilimanjaro/bin/kilimanjaro-software \
-  overlay/usr/bin/kilimanjaro-welcome; do
+  overlay/usr/bin/kilimanjaro-welcome \
+  overlay/usr/bin/kilimanjaro-network-monitor; do
   if bash -n "$ROOT_DIR/$script"; then
     pass "bash syntax: $script"
   else
@@ -164,7 +165,7 @@ source "$ROOT_DIR/config/build.env"
 [[ "$DISPLAY_MANAGER_SERVICE" == sddm.service ]] || fail 'the current design baseline requires SDDM'
 
 for package_file in "$ROOT_DIR"/config/packages/*.list; do
-  if awk 'NF && $1 !~ /^#/ && $1 !~ /^[a-z0-9][a-z0-9+.-]*$/ { exit 1 }' "$package_file"; then
+  if awk 'NF && $1 !~ /^#/ && $1 !~ /^[a-z0-9][a-z0-9+.-]*(:[a-z0-9]+)?$/ { exit 1 }' "$package_file"; then
     pass "package list format: ${package_file#"$ROOT_DIR/"}"
   else
     fail "package list format: ${package_file#"$ROOT_DIR/"}"
@@ -183,7 +184,9 @@ for required_path in \
   overlay/etc/systemd/system/kilimanjaro-firstboot.service \
   overlay/etc/systemd/system/kilimanjaro-netmeter.timer \
   overlay/etc/NetworkManager/conf.d/20-connectivity.conf \
+  overlay/etc/firefox-esr/policies/policies.json \
   overlay/etc/firefox/policies/policies.json \
+  overlay/usr/lib/firefox-esr/distribution/policies.json \
   overlay/etc/xdg/autostart/org.kilimanjaro.Welcome.desktop \
   overlay/etc/xdg/autostart/org.kilimanjaro.NetworkMonitor.desktop \
   overlay/etc/calamares/settings.conf \
@@ -196,6 +199,7 @@ for required_path in \
   overlay/opt/kilimanjaro/bin/kilimanjaro-software \
   overlay/opt/kilimanjaro/bin/kilimanjaro-network-monitor \
   overlay/opt/kilimanjaro/welcome/kilimanjaro_welcome.py \
+  overlay/usr/bin/kilimanjaro-network-monitor \
   overlay/usr/share/applications/org.kilimanjaro.Welcome.desktop \
   overlay/usr/share/kilimanjaro/software-catalog.json \
   overlay/usr/share/kilimanjaro/about.json \
@@ -236,7 +240,8 @@ done
 for package in plasma-discover packagekit \
   cups cups-client cups-browsed cups-pk-helper foomatic-db-compressed-ppds \
   avahi-daemon \
-  sane-utils orca kmag espeak-ng ibus plasma-nano libpam-kwallet-common \
+  sane-utils simple-scan sane-airscan orca kmag espeak-ng ibus onboard \
+  libpam-kwallet-common open-vm-tools open-vm-tools-desktop \
   mesa-utils plasma-systemmonitor partitionmanager qemu-guest-agent \
   xserver-xorg-video-all xserver-xorg-input-all; do
   if awk -v package="$package" '$1 == package { found = 1 } END { exit !found }' \
@@ -277,7 +282,7 @@ declare -A pillar_files=(
 declare -A pillar_required=(
   [programming]="build-essential git pkg-config cmake ninja-build gdb python3-dev python3-pip python3-venv"
   [creator]="ffmpeg gimp inkscape krita kdenlive audacity blender fonts-noto-extra"
-  [gaming]="steam wine wine32 gamemode mangohud nvidia-driver nvidia-settings"
+  [gaming]="steam-installer steam-devices wine wine32 wine64 gamemode mangohud nvidia-driver nvidia-settings mesa-vulkan-drivers:i386 libgl1-mesa-dri:i386 libglx-mesa0:i386"
 )
 
 for pillar in programming creator gaming; do
@@ -310,7 +315,7 @@ fi
 if grep -Fq 'dpkg --add-architecture i386' "$ROOT_DIR/scripts/02-packages.sh"; then
   pass 'i386 multiarch enabled for Steam and 32-bit Wine titles'
 else
-  fail 'i386 multiarch is not enabled; steam and wine32 cannot install'
+  fail 'i386 multiarch is not enabled; steam-installer and wine32 cannot install'
 fi
 
 # DKMS module builds (notably NVIDIA) need headers matching the running kernel.
@@ -333,10 +338,44 @@ else
   pass 'kernel and headers are not pinned above the stable suite'
 fi
 
+if grep -Fq 'Exec=kilimanjaro-network-monitor' \
+    "$ROOT_DIR/overlay/etc/xdg/autostart/org.kilimanjaro.NetworkMonitor.desktop" && \
+   [[ -x "$ROOT_DIR/overlay/usr/bin/kilimanjaro-network-monitor" ]]; then
+  pass 'network monitor autostart resolves through /usr/bin'
+else
+  fail 'network monitor autostart cannot find an executable on PATH'
+fi
+
+if grep -Fq 'applications:calamares-install-debian.desktop' \
+    "$ROOT_DIR/overlay/usr/share/plasma/look-and-feel/org.kilimanjaro.desktop/contents/layouts/org.kde.plasma.desktop-layout.js"; then
+  fail 'installed panel layout still pins the live-only Calamares launcher'
+else
+  pass 'panel layout pins desktop apps that remain after installation'
+fi
+
+if python3 -B - "$ROOT_DIR/overlay/etc/firefox-esr/policies/policies.json" \
+    "$ROOT_DIR/overlay/etc/firefox/policies/policies.json" \
+    "$ROOT_DIR/overlay/usr/lib/firefox-esr/distribution/policies.json" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+payloads = [json.loads(Path(path).read_text(encoding="utf-8")) for path in sys.argv[1:]]
+if payloads[0] != payloads[1] or payloads[0] != payloads[2]:
+    raise SystemExit("Firefox policy copies differ")
+if "Huduma za Serikali" not in json.dumps(payloads[0]):
+    raise SystemExit("Firefox policy is missing Tanzanian government bookmarks")
+PY
+then
+  pass 'Firefox ESR policies are installed on every path Debian reads'
+else
+  fail 'Firefox ESR policy files are missing or inconsistent'
+fi
+
 # Packages that were removed on purpose. Their presence would contradict the
 # documented reasoning and reintroduce dead weight or a false impression of
 # capability.
-for package in clamav clamav-daemon; do
+for package in clamav clamav-daemon plasma-nano; do
   if awk -v package="$package" '$1 == package { found = 1 } END { exit !found }' \
     "$ROOT_DIR"/config/packages/*.list; then
     fail "package was removed deliberately but is still declared: $package"

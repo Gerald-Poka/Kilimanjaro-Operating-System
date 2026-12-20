@@ -4,18 +4,11 @@ This is a scoped implementation/review record, not a certification, legal
 opinion, exhaustive vulnerability audit or permission to install on the owner's PC.
 The owner explicitly deferred physical installation and physical USB writes.
 
-> **Source state has moved ahead of the artifact below.** A later audit of the
-> ISO's own package manifest found that several promised capabilities were
-> absent from the image, and the source tree has since been corrected. The
-> artifact, checksum and test evidence in this record describe the **previous**
-> image. No rebuild has been performed, so none of the corrections below are in
-> `output/` yet. See "Capability corrections" at the end of this document.
-
 ## Artifact
 
 `output/kilimanjaro-os-0.1.0-amd64.iso`
 
-SHA-256: `8ddb15abc7570273bfec077da6cacf1c67249803d2d747072e6e28cf9d4a9589`
+SHA-256: `1119dac8c8c290285fa81ef8fd354faedd823f27072611afea2fd443d3f4556f`
 
 The local website download is staged from this artifact. It is a development
 ISO with checksums, not a GPG-authenticated public release. No public publishing
@@ -65,12 +58,14 @@ Virtual boot checks for this exact artifact passed:
 |---|---|
 | Optical / BIOS | Graphical target, SDDM and Plasma running |
 | USB / BIOS | Graphical target, SDDM and Plasma running |
-| USB / UEFI Secure Boot (software emulation) | Secure Boot enabled; graphical target, SDDM and Plasma running |
+| Optical / UEFI | Graphical target, SDDM and Plasma running |
+| USB / UEFI | Graphical target, SDDM and Plasma running |
 
-Passed logs are under `build/test/optical/`, `build/test/usb/` and
-`build/test/secureboot-tcg-final/`. Static inspection also passed after adding the
-actual USB EFI partition byte-comparison check. These are service-readiness
-checks, not visual rendering, physical hardware or installed-system certification.
+Passed logs are under `build/test/optical/`, `build/test/usb/`,
+`build/test/uefi-optical/` and `build/test/uefi-usb/`. Static inspection also
+passed. These are service-readiness checks, not physical hardware or
+installed-system certification. Secure Boot USB was not re-run on this rebuilt
+ISO.
 
 The current KVM Secure Boot rerun failed at firmware startup with
 `Unsupported image`; preserve that result in `build/test/secureboot-usb/`.
@@ -110,7 +105,7 @@ checks do not establish that every issue has been found.
 See [the physical qualification plan](HARDWARE-QUALIFICATION.md). No physical
 device has been qualified by virtual-media success.
 
-## Capability corrections (source only, not yet built)
+## Capability corrections
 
 An audit of `output/reports/filesystem.packages` — the package manifest read
 back out of the finished ISO — contradicted several claims this document and the
@@ -152,8 +147,47 @@ which now assert each promised capability is present and that the deliberately
 removed packages stay removed. `tests/validate.sh` runs Python with `-B` so it
 stops writing bytecode into the source tree.
 
-This is a source-only result. `make validate` passes, but **the corrections are
-not in `output/kilimanjaro-os-0.1.0-amd64.iso`** and the checksum above still
-describes the old image. A clean rebuild, then `make test`, is required before
-any of this can be claimed as shipped. Expect the ISO to grow by several hundred
-megabytes.
+These corrections are in the rebuilt ISO identified above.
+
+## Later source corrections — 20 December 2026
+
+A further source audit found defects that the earlier capability pass did not
+cover. These are also in the rebuilt ISO:
+
+- Firefox ESR policies lived under `/etc/firefox/policies/`. Debian's
+  `firefox-esr` reads `/etc/firefox-esr/policies/` and
+  `/usr/lib/firefox-esr/distribution/`. The policies are now installed on those
+  paths.
+- The network tray autostart used `Exec=kilimanjaro-network-monitor`, but the
+  program lived only under `/opt/kilimanjaro/bin`. A `/usr/bin` wrapper now
+  puts it on `PATH`.
+- `plasma-nano` is the Plasma embedded shell, not an on-screen keyboard. The
+  image now ships `onboard`, which works on the default Plasma X11 session.
+  `plasma-keyboard` is not in Debian 13 stable.
+- Scanning shipped only `sane-utils`. The image now also ships `simple-scan`
+  and `sane-airscan`.
+- Guest tools claimed VirtualBox support that Debian 13 no longer packages.
+  The image now ships QEMU and VMware agents and documents the VirtualBox gap.
+- The gaming pillar used the transitional i386 package name `steam`. It now
+  uses Debian 13's amd64 `steam-installer` plus `steam-devices`.
+- `tests/iso-static.sh` still failed any ISO that contained `nvidia-settings`,
+  which contradicted the current gaming pillar.
+- The default panel pinned the Calamares launcher. Calamares is removed after
+  installation, so the pin is gone; the live menu entry remains and hides
+  itself when the installer binary is absent.
+- The `wine` metapackage is satisfied by `wine32` alone, so the image now also
+  ships `wine64`. Steam recommends 32-bit Vulkan drivers rather than depending
+  on them, so the gaming pillar now declares `mesa-vulkan-drivers:i386`,
+  `libgl1-mesa-dri:i386` and `libglx-mesa0:i386`.
+- The VM launcher and Secure Boot smoke test only looked for older OVMF paths.
+  They now also accept the 4 MiB firmware files used by current QEMU packages.
+- The live VM defaults to virtio VGA. Hosts whose QEMU build lacks that adapter
+  now fall back to standard VGA so the smoke test can start.
+- The El Torito EFI image was sized to the signed shim and GRUB with almost no
+  free clusters. OVMF then failed optical UEFI boot with
+  `Failed to load image \EFI\BOOT\grubx64.efi: Device Error`. The image is now
+  at least 16 MiB.
+- UEFI optical boot on QEMU's legacy PC IDE DVD often never left firmware.
+  The UEFI VM launcher and smoke tests now use Q35 for optical UEFI. USB UEFI
+  still uses the PC chipset. The smoke test waits for the serial login prompt
+  before attaching, because an early serial client can stall OVMF.

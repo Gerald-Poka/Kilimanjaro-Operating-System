@@ -29,16 +29,17 @@ part of every image and must not be re-implemented by a profile:
 - printing (CUPS, network discovery, PDF output) and scanning
 - archive tools (7-Zip, RAR), extended media codecs
 - Orca screen reader, KMag magnifier, `espeak-ng`
-- on-screen keyboard and IBus input methods
+- Onboard on-screen keyboard and IBus input methods
 - SMB/CIFS and NFS clients, VPN front ends, broadband modem support
 - Kiswahili and British English spellcheck, Noto/Liberation/Carlito/Caladea fonts
 - firmware updates over LVFS, plus disk/SMART/sensor/link/graphics diagnostics
 - Timeshift, `pavucontrol`, Ark, Okular, Dolphin, Konsole, Kate, Gwenview, KCalc
 
 Known gaps in the base image, recorded so a profile does not silently depend on
-them: no mail client, no NVIDIA proprietary driver, no offline content packs or
-seeded package cache, and no content-pack manager. The "offline-first"
-description is a direction, not a delivered capability.
+them: no mail client, no offline content packs or seeded package cache, and no
+content-pack manager. The "offline-first" description is a direction, not a
+delivered capability. The proprietary NVIDIA driver is shipped in the gaming
+pillar and still needs hardware qualification.
 
 ## Software profiles
 
@@ -62,8 +63,9 @@ with Ollama remains an optional later addition because model storage is large.
 
 **Shipped in the image:** Steam, Wine with 32-bit support, Winetricks, GameMode,
 MangoHud, Vulkan tools, 32-bit graphics support (the build enables `i386`
-multiarch, without which `steam` has no installation candidate), and the
-proprietary NVIDIA driver with `dkms` plus kernel headers so its module builds.
+multiarch, without which `steam-installer` cannot pull its 32-bit libraries),
+and the proprietary NVIDIA driver with `dkms` plus kernel headers so its module
+builds.
 
 **Still to qualify:** controllers, per-title testing, and the anti-cheat
 reality. Many Windows titles ship kernel-level anti-cheat that refuses to run on

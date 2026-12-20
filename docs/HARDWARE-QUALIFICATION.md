@@ -41,11 +41,12 @@ and [Debian 13 release information](https://www.debian.org/News/2025/20250809).
 - Firmware updates over LVFS (`fwupd`), so an in-OS remedy exists for firmware
   faults instead of requiring a vendor ISO.
 - Printing (CUPS with network discovery and PDF output) and scanning
-  (`sane-utils-simple-scan`).
+  (`simple-scan`, `sane-utils` and `sane-airscan`).
 - Accessibility: Orca screen reader, KMag magnifier and `espeak-ng`.
-- On-screen keyboard and IBus input methods for touch and tablet hardware.
+- Onboard on-screen keyboard and IBus input methods for touch and tablet hardware.
 - SMB/CIFS and NFS clients, VPN front ends, broadband modem support, and
-  guest integration agents for QEMU/KVM, VMware and VirtualBox.
+  guest integration agents for QEMU/KVM and VMware. Debian 13 no longer ships
+  VirtualBox guest packages.
 - Explicit USB mass-storage/UAS/xHCI/EHCI and NVMe initramfs modules, alongside
   existing SATA/CD-ROM/live-filesystem support.
 - GPL code license/scope packaged in `/usr/share/doc/kilimanjaro/`.

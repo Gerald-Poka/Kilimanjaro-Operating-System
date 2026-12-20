@@ -18,7 +18,7 @@
       "icon": "applications-office",
       "accent": "#60A5FA",
       "size": "About 1 GB",
-      "highlights": ["LibreOffice", "Okular", "OCR", "Zotero"]
+      "highlights": ["LibreOffice", "Okular", "OCR", "Scanning"]
     },
     {
       "id": "development",

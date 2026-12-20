@@ -54,13 +54,25 @@ fi
 memory=${VM_MEMORY:-4096}
 cpus=${VM_CPUS:-4}
 firmware=${VM_FIRMWARE:-bios}
-vm_vga=${VM_VGA:-virtio}
-if [[ "$firmware" == secureboot ]]; then
-  vm_vga=${VM_VGA:-std}
+vm_vga=${VM_VGA:-}
+if [[ -z "$vm_vga" ]]; then
+  if [[ "$firmware" == secureboot ]]; then
+    vm_vga=std
+  elif qemu-system-x86_64 -vga help 2>&1 | grep -qw virtio; then
+    vm_vga=virtio
+  else
+    vm_vga=std
+  fi
 fi
 vm_state_dir="$BUILD_DIR/vm/$firmware"
 vm_disk=${VM_DISK:-"$vm_state_dir/disk.img"}
+# BIOS live-boot rediscovers the ISO from the legacy PC IDE CD-ROM. OVMF on
+# that same PIIX IDE DVD often never leaves firmware, while Q35 AHCI optical
+# boot reaches Plasma. Use Q35 for UEFI optical guests.
 machine_options=(-machine pc)
+if [[ "$firmware" == uefi ]]; then
+  machine_options=(-machine q35)
+fi
 
 acceleration=(-accel tcg,thread=multi -cpu max)
 if [[ ${VM_ACCEL:-auto} != tcg && -r /dev/kvm && -w /dev/kvm ]]; then
@@ -73,22 +85,52 @@ if [[ "$firmware" == uefi || "$firmware" == secureboot ]]; then
   ovmf_vars_template=${OVMF_VARS_TEMPLATE:-}
 
   if [[ "$firmware" == secureboot ]]; then
-    ovmf_code=${OVMF_CODE:-/usr/share/edk2/ovmf/OVMF_CODE.secboot.fd}
-    ovmf_vars_template=${OVMF_VARS_TEMPLATE:-/usr/share/edk2/ovmf/OVMF_VARS.secboot.fd}
     machine_options=(-machine q35,smm=on -global driver=cfi.pflash01,property=secure,value=on)
+    if [[ -z "$ovmf_code" ]]; then
+      for candidate in \
+        /usr/share/edk2/ovmf/OVMF_CODE.secboot.fd \
+        /usr/share/edk2/x64/OVMF_CODE.secboot.4m.fd \
+        /usr/share/edk2-ovmf/x64/OVMF_CODE.secboot.4m.fd \
+        /usr/share/OVMF/x64/OVMF_CODE.secboot.4m.fd; do
+        if [[ -f "$candidate" ]]; then
+          ovmf_code=$candidate
+          break
+        fi
+      done
+    fi
+    if [[ -z "$ovmf_vars_template" ]]; then
+      for candidate in \
+        /usr/share/edk2/ovmf/OVMF_VARS.secboot.fd \
+        /usr/share/edk2/x64/OVMF_VARS.secboot.4m.fd \
+        /usr/share/edk2/x64/OVMF_VARS.4m.fd \
+        /usr/share/edk2/OVMF_VARS_4M.fd; do
+        if [[ -f "$candidate" ]]; then
+          ovmf_vars_template=$candidate
+          break
+        fi
+      done
+    fi
   fi
 
   for candidate in \
     /usr/share/edk2/ovmf/OVMF_CODE.fd \
     /usr/share/OVMF/OVMF_CODE.fd \
-    /usr/share/ovmf/OVMF.fd; do
+    /usr/share/ovmf/OVMF.fd \
+    /usr/share/edk2/x64/OVMF_CODE.4m.fd \
+    /usr/share/edk2-ovmf/x64/OVMF_CODE.4m.fd \
+    /usr/share/OVMF/x64/OVMF_CODE.4m.fd \
+    /usr/share/edk2/OVMF_CODE_4M.fd; do
     if [[ -z "$ovmf_code" && -f "$candidate" ]]; then
       ovmf_code=$candidate
     fi
   done
   for candidate in \
     /usr/share/edk2/ovmf/OVMF_VARS.fd \
-    /usr/share/OVMF/OVMF_VARS.fd; do
+    /usr/share/OVMF/OVMF_VARS.fd \
+    /usr/share/edk2/x64/OVMF_VARS.4m.fd \
+    /usr/share/edk2-ovmf/x64/OVMF_VARS.4m.fd \
+    /usr/share/OVMF/x64/OVMF_VARS.4m.fd \
+    /usr/share/edk2/OVMF_VARS_4M.fd; do
     if [[ -z "$ovmf_vars_template" && -f "$candidate" ]]; then
       ovmf_vars_template=$candidate
     fi
@@ -136,8 +178,6 @@ fi
 qemu_command=(qemu-system-x86_64
   "${acceleration[@]}"
   "${firmware_options[@]}"
-  # The legacy PC chipset exposes the CD-ROM as a conventional IDE device,
-  # which live-boot can reliably rediscover after GRUB hands off to Linux.
   "${machine_options[@]}"
   -m "$memory"
   -smp "$cpus"

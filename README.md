@@ -66,12 +66,13 @@ Debian-based path selected in the project blueprint while keeping Kilimanjaro's
 identity, policies, package selection, and release pipeline under project
 control.
 
-The `0.1.0` milestone is a development image. A previously built ISO passed an
-offline BIOS live-boot test and booted in a Secure Boot-enabled UEFI VM. The
-source has changed since that image was built, so those results do not validate
-the current source; rebuild and test the image before relying on them.
-Installation/reboot qualification and physical hardware testing are still
-required before a production release.
+The `0.1.0` milestone is a development image. The current ISO,
+`output/kilimanjaro-os-0.1.0-amd64.iso` (SHA-256
+`1119dac8c8c290285fa81ef8fd354faedd823f27072611afea2fd443d3f4556f`), passed
+offline BIOS and UEFI live boots from both optical and virtual USB media. Each
+of those guests reached the graphical target, SDDM and Plasma.
+Installation/reboot qualification, Secure Boot on this image, and physical
+hardware testing are still required before a production release.
 
 ## Current baseline
 
@@ -85,7 +86,7 @@ required before a production release.
 - Timeshift system snapshot/recovery utility (snapshot storage and schedules must be configured)
 - PulseAudio-compatible volume mixer (`pavucontrol`) on the PipeWire audio stack
 - printing via CUPS with automatic network-printer discovery, PDF printing, and
-  a scanner front end (`sane-utils`)
+  scanning through `simple-scan`, with SANE backends including `sane-airscan`
 - **Programming pillar**: a working offline C/C++/Python toolchain —
   `build-essential`, `git`, `cmake`, `ninja-build`, `pkg-config`, `gdb`,
   `python3-dev`, `pip` and `venv`. The large language toolchains (Rust, Go, a
@@ -94,20 +95,21 @@ required before a production release.
 - **Content creation pillar**, baked in so no download is needed: `ffmpeg`,
   GIMP, Inkscape, Krita, Kdenlive, Audacity, Blender, `cups-filters` and the
   extended Noto font set
-- **Gaming pillar**: Steam, Wine with 32-bit support (`wine32`), Winetricks,
-  GameMode, MangoHud, Vulkan tooling, and the proprietary NVIDIA driver with its
-  DKMS build support. Steam and most Windows titles need 32-bit libraries, so
-  the build enables `i386` multiarch; without it `steam` has no installation
-  candidate at all. `gamescope` is not in Debian 13 and is left to an explicit
+- **Gaming pillar**: Steam, Wine with 32-bit and 64-bit support (`wine32` and
+  `wine64`), Winetricks, GameMode, MangoHud, Vulkan tooling, 32-bit Mesa
+  drivers, and the proprietary NVIDIA driver with its DKMS build support. Steam
+  and most Windows titles need 32-bit libraries, so the build enables `i386`
+  multiarch; without it `steam-installer` cannot pull its 32-bit libraries.
+  `gamescope` is not in Debian 13 and is left to an explicit
   `apt install -t trixie-backports gamescope`
 - accessibility: Orca screen reader, KMag magnifier and `espeak-ng` speech
-- on-screen keyboard and input-method support for touch and tablet hardware
+- Onboard on-screen keyboard and IBus input-method support for touch and tablet hardware
 - ASUS ROG Control Center is not included yet: upstream does not officially support Debian, so it needs a tested, model-aware package before we ship it
 - Konsole pinned to the panel and an “Open in Konsole” action when right-clicking folders in Dolphin
 - Kiswahili locale, dictionary, and project-facing defaults with British English UI fallback
 - Kiswahili and British English spellcheck dictionaries, so English documents are
   not spellchecked against the Kiswahili dictionary
-- Firefox enterprise policies for reduced background traffic and Tanzanian government bookmarks
+- Firefox ESR enterprise policies for reduced background traffic and Tanzanian government bookmarks
 - disabled APT background downloads and NetworkManager connectivity checks
 - metered-connection defaults, interface-counter snapshots, and an on-demand
   per-process live network view in the KDE system tray
@@ -119,7 +121,8 @@ required before a production release.
 - Kilimanjaro Welcome with authenticated Daily, Office, Development, Gaming,
   Creator, Communication, and Ultimate software profiles
 - KDE Connect, VLC, OBS Studio, archive tools (7-Zip, RAR), and extended media codecs
-- guest integration agents for QEMU/KVM, VMware and VirtualBox
+- guest integration agents for QEMU/KVM and VMware; Debian 13 no longer ships
+  VirtualBox guest packages, so VirtualBox guests need the hypervisor additions ISO
 - eleven coordinated Kilimanjaro wallpapers in source, emblem, dark color scheme, boot splash, login styling, and desktop layout
 - hybrid BIOS/UEFI ISO generation with Debian's signed shim and GRUB in the UEFI boot chain, SHA-256 checksums, and optional GPG signing
 
@@ -165,9 +168,10 @@ activate the archive channel, but public project hosting does not exist yet, so
 the channel ships disabled. See
 [APT update implementation and activation](docs/APT-UPDATES.md).
 
-Plasma X11 is the development default: its desktop has been visually verified
-in the Secure Boot VM. Wayland remains available but is not the default while
-its black-screen behavior under software-emulated virtual graphics is investigated.
+Plasma X11 is the development default: the live desktop, including Kilimanjaro
+Welcome, has been visually verified in a UEFI virtual USB boot. Wayland remains
+available but is not the default while its black-screen behavior under
+software-emulated virtual graphics is investigated.
 
 KDE Discover is packaged with the APT/PackageKit backend and the Flatpak backend.
 The APT backend is what makes Debian software visible; without it Discover lists
@@ -230,8 +234,8 @@ art is kept in `overlay/usr/share/wallpapers/` and packaged into the next ISO.
 
 The five newest scenes are also available in the website gallery and hero rotation.
 Violet Twilight includes a subtle “Poka Machande” inscription on a foreground rock.
-See [artwork provenance and prompts](docs/WALLPAPERS.md). Existing ISO artifacts
-are unchanged by this source update; rebuild before expecting the new images in a VM.
+See [artwork provenance and prompts](docs/WALLPAPERS.md). The current ISO was
+built from this source tree, so these wallpapers are in the live image.
 
 ## Repository layout
 
@@ -319,9 +323,10 @@ not preserve. Override `KILIMANJARO_BUILD_VOLUME` to use a different volume.
 ## Test the generated ISO
 
 The generated ISO has BIOS and UEFI El Torito entries. Static signatures and
-checksums pass, the offline BIOS smoke test confirms SDDM and Plasma, and the
-UEFI live guest reports Secure Boot enabled. Installation and disk-only reboot
-checks are separate release gates; see the installation guide for their procedure.
+checksums pass. Offline BIOS and UEFI smoke tests, on optical and virtual USB
+media, confirm SDDM and Plasma. Secure Boot was not re-run on this rebuilt ISO.
+Installation and disk-only reboot checks are separate release gates; see the
+installation guide for their procedure.
 
 Run the complete automated test stack and then open an interactive VM with:
 
@@ -352,7 +357,7 @@ sudo kilimanjaro-hardware-report
 - Establish release-key custody, rotation, and fingerprint publication.
 - Decide whether optional TurboWarp packaging and offline update bundles are in
   scope, and document redistribution requirements before shipping them.
-- Decide whether the NVIDIA proprietary driver belongs in the image. Its
+- Qualify the shipped NVIDIA proprietary driver on real hardware. Its
   self-signed DKMS module requires Secure Boot to be disabled unless its key is
   enrolled.
 

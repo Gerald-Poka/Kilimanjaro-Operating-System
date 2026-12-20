@@ -85,7 +85,13 @@ efi_image="$BUILD_DIR/kilimanjaro-efi.img"
 efi_bytes=$(($(stat -c %s "$secure_efi_dir/EFI/BOOT/BOOTX64.EFI") + \
   $(stat -c %s "$secure_efi_dir/EFI/BOOT/GRUBX64.EFI") + \
   $(stat -c %s "$secure_efi_dir/grub.cfg") + 16384))
-efi_blocks=$(( (efi_bytes / 1024 + 55) / 32 * 32 ))
+# Debian's signed shim and GRUB have grown past 3 MiB together. A FAT image
+# sized to the payload leaves only a handful of free clusters, and OVMF then
+# fails the El Torito DVD with "Failed to load image grubx64.efi: Device Error".
+# Keep at least 16 MiB so the EFI filesystem stays FAT16 with spare clusters.
+efi_kib=$((efi_bytes / 1024 + 55))
+(( efi_kib < 16384 )) && efi_kib=16384
+efi_blocks=$(( (efi_kib + 31) / 32 * 32 ))
 rm -f -- "$efi_image"
 mkfs.msdos -C "$efi_image" "$efi_blocks" >/dev/null
 mmd -i "$efi_image" ::EFI

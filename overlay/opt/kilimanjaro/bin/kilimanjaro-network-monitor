@@ -39,7 +39,7 @@ class Monitor(QMainWindow):
         if self.process.state() != QProcess.ProcessState.NotRunning:
             return
         if not shutil.which("nethogs"):
-            self.status.setText("NetHogs is not installed. Install it from Software profiles → Daily Essentials.")
+            self.status.setText("NetHogs is not installed. It is part of the Kilimanjaro desktop image.")
             return
         self.status.setText("Waiting for administrator authentication…")
         self.start_button.setEnabled(False)

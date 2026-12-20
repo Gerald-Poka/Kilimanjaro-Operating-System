@@ -95,13 +95,23 @@ The test stack has three layers:
 2. Static ISO validation verifies the SHA-256 digest and bootable BIOS/UEFI catalog entries.
 3. The offline QEMU smoke test boots the live filesystem with no network device and requires SDDM to start for the selected graphical target.
 
-The smoke-test log is written to `build/test/smoke-boot.log`; the static ISO boot report is written to `output/reports/iso-boot-report.txt`.
+The smoke-test log is written to `build/test/optical/smoke-boot.log`; the static ISO boot report is written to `output/reports/iso-boot-report.txt`.
 
 On a host without KVM access the smoke test uses software emulation and can take several minutes. Its default timeout is 300 seconds. Override it when needed:
 
 ```bash
 SMOKE_TIMEOUT=300 make smoke-test
 ```
+
+UEFI optical and USB live boot:
+
+```bash
+make smoke-uefi
+make smoke-uefi-usb
+```
+
+UEFI optical guests use the Q35 chipset. The legacy PC IDE DVD often stalls in
+OVMF before GRUB starts.
 
 ## Package manifests and the four pillars
 
@@ -122,9 +132,12 @@ needs registering in the script.
 Three build-level requirements are easy to break and are worth understanding
 before changing any of this:
 
-- **i386 multiarch.** `steam` and `wine32` are i386 binaries in Debian 13; on an
-  amd64-only system `steam` has no installation candidate at all. The package
-  stage runs `dpkg --add-architecture i386` before refreshing the indexes.
+- **i386 multiarch.** `steam-installer` depends on 32-bit Steam libraries,
+  `wine32` is an i386 package, and Proton/DXVK titles need 32-bit Mesa
+  libraries in Debian 13; on an amd64-only system those packages have no
+  installation candidate. The package stage runs `dpkg --add-architecture i386`
+  before refreshing the indexes. `wine64` is declared explicitly because the
+  `wine` metapackage is satisfied by `wine32` alone.
 - **`linux-headers-amd64` must be declared explicitly.** The build uses
   `--no-install-recommends`, which omits the headers that `dkms` needs, so the
   NVIDIA module would never build. Kernel and headers must resolve from the same
@@ -213,6 +226,8 @@ UEFI:
 ```bash
 make vm-uefi
 ```
+
+`make vm-uefi` launches a Q35 guest with the 4 MiB OVMF firmware files.
 
 Resource overrides can be supplied without modifying the scripts:
 

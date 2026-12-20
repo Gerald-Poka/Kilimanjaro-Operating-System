@@ -38,8 +38,11 @@ mesa-vulkan-drivers
 libgl1-mesa-dri
 vulkan-tools
 # Input methods and an on-screen keyboard for touch and tablet hardware.
+# plasma-nano is the Plasma embedded shell, not a virtual keyboard.
+# onboard works on the default Plasma X11 session; plasma-keyboard is not in
+# Debian 13 stable.
 ibus
-plasma-nano
+onboard
 powerdevil
 powertop
 polkit-kde-agent-1
@@ -84,8 +87,11 @@ avahi-daemon
 # requesting both makes the whole install unresolvable.
 foomatic-db-compressed-ppds
 
-# Scanning
+# Scanning. sane-utils is the command-line backend; simple-scan is the GUI
+# front end promised by the hardware qualification plan.
 sane-utils
+simple-scan
+sane-airscan
 
 # Accessibility
 orca
@@ -95,9 +101,13 @@ espeak-ng
 # Graphics and storage diagnostics for hardware qualification
 mesa-utils
 
-# Guest integration so the live image behaves in QEMU, VMware and VirtualBox
+# Guest integration for QEMU/KVM and VMware. Debian 13 no longer ships
+# virtualbox-guest-utils or virtualbox-guest-x11, so VirtualBox guests rely on
+# the hypervisor's own ISO additions rather than a distro package.
 qemu-guest-agent
 spice-vdagent
+open-vm-tools
+open-vm-tools-desktop
 
 # Audio and common desktop integration
 pipewire-audio

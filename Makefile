@@ -10,7 +10,7 @@ CONTAINER_RUN = $(CONTAINER_ENGINE) run --rm --privileged \
 
 .PHONY: help validate host-check bootstrap package-check packages configure image release iso \
 	container-image container-iso container-update container-repack container-boot-repack container-package-check \
-	container-profile-check container-shell container-clean iso-check smoke-test smoke-usb smoke-secureboot-usb release-test test vm vm-uefi vm-secureboot clean \
+	container-profile-check container-shell container-clean iso-check smoke-test smoke-usb smoke-uefi smoke-uefi-usb smoke-secureboot-usb release-test test vm vm-uefi vm-secureboot clean \
 	project-packages container-project-packages container-apt-test
 
 help:
@@ -30,6 +30,8 @@ help:
 	@echo '  make container-clean  Remove build state through the container'
 	@echo '  make test             Validate source, ISO structure, and VM boot'
 	@echo '  make smoke-usb        Test read-only virtual USB live boot (no physical USB writes)'
+	@echo '  make smoke-uefi       Test optical UEFI live boot'
+	@echo '  make smoke-uefi-usb   Test read-only virtual USB UEFI live boot'
 	@echo '  make release-test     Run release failure-handling regressions (mock GPG)'
 	@echo '  make vm               Launch the live ISO in a BIOS QEMU VM'
 	@echo '  make vm-uefi          Launch the live ISO in a UEFI QEMU VM'
@@ -114,13 +116,19 @@ smoke-test:
 smoke-usb:
 	SMOKE_BOOT_MEDIA=usb ./tests/smoke-boot.sh
 
+smoke-uefi:
+	SMOKE_FIRMWARE=uefi ./tests/smoke-boot.sh
+
+smoke-uefi-usb:
+	SMOKE_FIRMWARE=uefi SMOKE_BOOT_MEDIA=usb ./tests/smoke-boot.sh
+
 smoke-secureboot-usb:
 	SMOKE_FIRMWARE=secureboot SMOKE_BOOT_MEDIA=usb ./tests/smoke-boot.sh
 
 release-test:
 	python3 ./tests/release-regression.py
 
-test: validate iso-check smoke-test
+test: validate iso-check smoke-test smoke-uefi
 
 vm:
 	./scripts/run-vm.sh

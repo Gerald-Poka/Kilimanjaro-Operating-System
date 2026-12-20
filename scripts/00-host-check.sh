@@ -26,8 +26,13 @@ printf 'Build:   %s\n\n' "$BUILD_DIR"
 check_command debootstrap debootstrap
 check_command chroot coreutils
 check_command mksquashfs squashfs-tools
+check_command unsquashfs squashfs-tools
 check_command grub-mkrescue grub-common
 check_command xorriso xorriso
+check_command mkfs.msdos dosfstools
+check_command mcopy mtools
+check_command mmd mtools
+check_command sbverify sbsigntool
 check_command sha256sum coreutils
 check_command rsync rsync
 check_command gpg gnupg
