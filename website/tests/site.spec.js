@@ -8,7 +8,7 @@ test("release status separates passed virtual tests from pending physical qualif
     .getByRole("link", { name: "Passed tests & remaining release gates" })
     .click();
   await expect(page).toHaveURL(/\/release-status$/);
-  await expect(page).toHaveTitle("Kilimanjaro OS — Release status");
+  await expect(page).toHaveTitle("Kilimanjaro Desktop OS — Release status");
   await expect(page.locator("#passed-checks")).toContainText(
     "Secure Boot enabled",
   );
@@ -299,7 +299,7 @@ test("home, navigation and responsive layout", async ({ page }, info) => {
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
-  await page.getByRole("link", { name: "Kilimanjaro OS home" }).click();
+  await page.getByRole("link", { name: "Kilimanjaro Desktop OS home" }).click();
   await page.locator("#home").scrollIntoViewIfNeeded();
   await page.locator("img").evaluateAll((images) =>
     images.forEach((image) => {
@@ -479,7 +479,7 @@ test("each navigation tab opens a separate page and supports back/forward", asyn
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       heading,
     );
-    await expect(page).toHaveTitle(/Kilimanjaro OS/);
+    await expect(page).toHaveTitle(/Kilimanjaro Desktop OS/);
     await page.screenshot({
       path: "test-results/" + info.project.name + route + ".png",
       fullPage: true,
@@ -544,8 +544,14 @@ test("documentation sections, safety guidance and legal page work", async ({
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Legal overview",
   );
-  await expect(page.locator(".legal-cards article")).toHaveCount(4);
+  await expect(page.locator(".legal-cards article")).toHaveCount(5);
   await expect(page.locator("main")).toContainText("Independent from Debian");
+  await expect(page.locator("main")).toContainText(
+    "Kilimanjaro Desktop OS is an independent desktop operating system for PCs",
+  );
+  await expect(page.locator("main")).toContainText(
+    "not affiliated with Trasna",
+  );
   await expect(page.locator("main")).toContainText("GPL-3.0-only");
   await expect(
     page.getByRole("link", { name: "complete GPL-3.0 license" }),
@@ -563,7 +569,7 @@ test("documentation sections, safety guidance and legal page work", async ({
     page.getByRole("link", { name: "Debian’s package-license guidance" }),
   ).toHaveAttribute("href", "https://www.debian.org/legal/disclaimer/");
   await page.reload();
-  await expect(page).toHaveTitle("Kilimanjaro OS — Legal overview");
+  await expect(page).toHaveTitle("Kilimanjaro Desktop OS — Legal overview");
   await page.screenshot({
     path: `test-results/${info.project.name}/legal-top.png`,
   });

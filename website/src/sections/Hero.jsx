@@ -53,14 +53,14 @@ export default function Hero() {
           <br />A new <span>perspective.</span>
         </h1>
         <p className="hero-description">
-          Your games. Your creations. Your everyday. Kilimanjaro OS brings them
+          Your games. Your creations. Your everyday. Kilimanjaro Desktop OS brings them
           together on a KDE Linux desktop you can make your own. Record and
           stream with OBS Studio, get everyday essentials included, and add
           Gaming Ready or Creator Studio for the tools you need.
         </p>
         <div className="hero-actions">
           <Link className="button primary" to="/downloads">
-            Get Kilimanjaro OS <Icon name="arrow" size={19} />
+            Get Kilimanjaro Desktop OS <Icon name="arrow" size={19} />
           </Link>
           <Link className="button ghost" to="/desktop">
             <Icon name="play" size={17} /> Explore the desktop

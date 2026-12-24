@@ -21,7 +21,7 @@ Presentation {
                 }
                 Text {
                     width: parent.width
-                    text: qsTr("Welcome to Kilimanjaro OS")
+                    text: qsTr("Welcome to Kilimanjaro Desktop OS")
                     color: "#f59e42"
                     font.pixelSize: 28
                     wrapMode: Text.WordWrap

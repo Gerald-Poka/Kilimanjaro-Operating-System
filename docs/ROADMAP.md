@@ -1,4 +1,4 @@
-# Kilimanjaro OS implementation roadmap
+# Kilimanjaro Desktop OS implementation roadmap
 
 This roadmap translates the blueprint into testable delivery gates. A phase is complete only when its acceptance checks pass; dates can be assigned after the first full build establishes real effort and hardware constraints.
 

@@ -1,6 +1,6 @@
-# Kilimanjaro OS design system
+# Kilimanjaro Desktop OS design system
 
-Kilimanjaro OS uses a custom KDE Plasma 6 presentation built entirely on Debian stable packages. It borrows the confident, polished density of a modern Nobara KDE desktop and a smaller amount of Ubuntu's warmth and accessibility, while retaining an original identity.
+Kilimanjaro Desktop OS uses a custom KDE Plasma 6 presentation built entirely on Debian stable packages. It borrows the confident, polished density of a modern Nobara KDE desktop and a smaller amount of Ubuntu's warmth and accessibility, while retaining an original identity.
 
 ## Design principles
 

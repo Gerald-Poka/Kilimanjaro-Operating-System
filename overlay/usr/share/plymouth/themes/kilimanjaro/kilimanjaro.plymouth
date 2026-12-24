@@ -1,6 +1,6 @@
 [Plymouth Theme]
 Name=Kilimanjaro
-Description=Kilimanjaro OS boot splash
+Description=Kilimanjaro Desktop OS boot splash
 ModuleName=script
 
 [script]

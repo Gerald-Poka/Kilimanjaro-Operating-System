@@ -10,12 +10,13 @@ export default function LegalOverview() {
         <span>Clear expectations.</span>
       </h1>
       <p>
-        Kilimanjaro OS is an independent, hobby/development distribution created
-        by <a href={whatsappUrl}>Gerald Ndyamukama</a>. Before testing it,
-        understand the risks, package sources and license boundaries.
+        Kilimanjaro Desktop OS is an independent, hobby/development distribution created
+        by <a href={whatsappUrl}>Gerald Ndyamukama</a>. Kilimanjaro OS is the
+        short name for this same desktop project. Before testing it, understand
+        the risks, package sources and license boundaries.
       </p>
       <div className="guide-meta">
-        Development notice · Updated 30 September 2026
+        Development notice · Updated 24 December 2026
       </div>
       <div className="legal-cards">
         <article>
@@ -52,6 +53,14 @@ export default function LegalOverview() {
             edition. It uses upstream software but is a separate project;
             mentioning Debian, KDE or other vendors does not imply their
             sponsorship or endorsement.
+          </p>
+        </article>
+        <article>
+          <h2>Independent desktop OS</h2>
+          <p>
+            Kilimanjaro Desktop OS is an independent desktop operating system
+            for PCs. It is not a SIM, telecom, or embedded product, and it is
+            not affiliated with Trasna or any SIM-chip vendor.
           </p>
         </article>
       </div>

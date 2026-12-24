@@ -9,7 +9,7 @@ export default function SiteLayout() {
   const mainRef = useRef(null);
   const previousPath = useRef(pathname);
   useEffect(() => {
-    document.title = `Kilimanjaro OS — ${pageTitles[pathname] || "Page not found"}`;
+    document.title = `Kilimanjaro Desktop OS — ${pageTitles[pathname] || "Page not found"}`;
     if (previousPath.current !== pathname) {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       mainRef.current?.focus({ preventScroll: true });

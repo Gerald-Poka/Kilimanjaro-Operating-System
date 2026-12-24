@@ -14,7 +14,7 @@ CONTAINER_RUN = $(CONTAINER_ENGINE) run --rm --privileged \
 	project-packages container-project-packages container-apt-test
 
 help:
-	@echo 'Kilimanjaro OS build targets'
+	@echo 'Kilimanjaro Desktop OS build targets'
 	@echo '  make validate         Run non-privileged source validation'
 	@echo '  make host-check       Check native build dependencies'
 	@echo '  sudo make package-check  Resolve packages without installing them'

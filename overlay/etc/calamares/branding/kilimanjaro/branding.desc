@@ -7,13 +7,13 @@ windowSize: 1024px,720px
 windowPlacement: center
 
 strings:
-    productName: Kilimanjaro OS
+    productName: Kilimanjaro Desktop OS
     shortProductName: Kilimanjaro
     version: 0.1.0
     shortVersion: 0.1.0
-    versionedName: Kilimanjaro OS 0.1.0 Uhuru
+    versionedName: Kilimanjaro Desktop OS 0.1.0 Uhuru
     shortVersionedName: Kilimanjaro 0.1.0
-    bootloaderEntryName: Kilimanjaro OS
+    bootloaderEntryName: Kilimanjaro Desktop OS
     productUrl: ""
     supportUrl: ""
     knownIssuesUrl: ""

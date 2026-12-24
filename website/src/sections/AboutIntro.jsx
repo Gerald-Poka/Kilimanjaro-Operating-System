@@ -21,7 +21,7 @@ export default function AboutIntro() {
           </span>
         </h1>
         <p>
-          Kilimanjaro OS began with a simple ambition: make a useful, accessible
+          Kilimanjaro Desktop OS began with a simple ambition: make a useful, accessible
           desktop for the places we call home. The blueprint prioritizes offline
           access, bando preservation and a path toward Kiswahili-first
           computing.

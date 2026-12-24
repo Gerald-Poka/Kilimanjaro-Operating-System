@@ -1,6 +1,6 @@
 [Icon Theme]
 Name=Kilimanjaro
-Comment=Kilimanjaro OS with Papirus fallback
+Comment=Kilimanjaro Desktop OS with Papirus fallback
 Inherits=Papirus-Dark,breeze-dark,hicolor
 Directories=scalable/apps
 

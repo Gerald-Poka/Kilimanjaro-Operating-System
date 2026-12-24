@@ -4,7 +4,7 @@ export default function BeforeInstalling() {
   return (
     <GuideSection id="before-installing" number="01" title="Before you begin">
       <p>
-        Kilimanjaro OS 0.1.0 is an independent Debian 13 (Trixie)–based, 64-bit
+        Kilimanjaro Desktop OS 0.1.0 is an independent Debian 13 (Trixie)–based, 64-bit
         Intel/AMD desktop with KDE Plasma. It is not an ARM or Apple Silicon
         image. Gaming and creator profiles extend the base system; they are not
         all preinstalled.

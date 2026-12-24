@@ -36,7 +36,7 @@ artwork detail, not a replacement for upstream software author credits.
 
 ## Generation prompt set
 
-Shared brief: one original premium Kilimanjaro OS desktop wallpaper; wide 16:9,
+Shared brief: one original premium Kilimanjaro Desktop OS desktop wallpaper; wide 16:9,
 3840×2160 composition; recognizable broad snow-capped Kibo dome; cinematic
 painterly digital landscape, layered forms and natural textures; quiet sky and
 dark foreground for desktop icons. Single full-bleed landscape, no people,

@@ -7,7 +7,7 @@ deferred until a confirmed disposable device/test machine is available.
 
 The image is a development build. Back up personal files before testing it on
 physical hardware. The graphical Calamares installer is launched from **Install
-Kilimanjaro OS** on the live desktop. It asks for language/location, keyboard,
+Kilimanjaro Desktop OS** on the live desktop. It asks for language/location, keyboard,
 partitioning, an account/password, and confirmation before writing to disk.
 The base installation does not require internet access. Optional software
 profiles and proprietary applications require separate downloads.

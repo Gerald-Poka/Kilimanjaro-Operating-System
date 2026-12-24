@@ -62,7 +62,7 @@ export default function Download() {
           <div className="release-name">
             <img src="/brand/kilimanjaro.svg" alt="" />
             <div>
-              <h3>Kilimanjaro OS</h3>
+              <h3>Kilimanjaro Desktop OS</h3>
               <span>Version 0.1.0 · Live + installer</span>
             </div>
           </div>

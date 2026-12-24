@@ -13,7 +13,7 @@ export default function DocumentationPage() {
   return (
     <div className="container guide-page">
       <header className="guide-intro">
-        <p className="eyebrow">KILIMANJARO OS / USER GUIDE</p>
+        <p className="eyebrow">KILIMANJARO DESKTOP OS / USER GUIDE</p>
         <h1 className="page-title">
           Your first steps.
           <br />

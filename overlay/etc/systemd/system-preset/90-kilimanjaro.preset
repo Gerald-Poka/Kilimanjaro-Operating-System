@@ -1,4 +1,4 @@
-# Kilimanjaro OS desktop service policy.
+# Kilimanjaro Desktop OS desktop service policy.
 disable apt-daily.timer
 disable apt-daily-upgrade.timer
 enable bluetooth.service

@@ -19,7 +19,7 @@ check_command() {
   fi
 }
 
-printf 'Kilimanjaro OS build host check\n'
+printf 'Kilimanjaro Desktop OS build host check\n'
 printf 'Project: %s\n' "$PROJECT_ROOT"
 printf 'Build:   %s\n\n' "$BUILD_DIR"
 

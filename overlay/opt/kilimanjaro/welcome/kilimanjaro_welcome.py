@@ -157,7 +157,7 @@ def load_about() -> dict:
             return json.load(about_file)
     except (OSError, json.JSONDecodeError):
         return {
-            "name": "Kilimanjaro OS",
+            "name": "Kilimanjaro Desktop OS",
             "version": "0.1.0",
             "codename": "Uhuru",
             "author": "Gerald Ndyamukama",
@@ -513,7 +513,7 @@ class WelcomeWindow(QMainWindow):
         private.setWordWrap(True)
         layout.addWidget(private)
         layout.addSpacing(10)
-        version = QLabel("Kilimanjaro OS 0.1.0 · Uhuru")
+        version = QLabel("Kilimanjaro Desktop OS 0.1.0 · Uhuru")
         version.setObjectName("Edition")
         layout.addWidget(version)
         return sidebar
@@ -549,7 +549,7 @@ class WelcomeWindow(QMainWindow):
             notice_layout.addWidget(icon)
             message = QLabel(
                 "Live session: software installed here is temporary and disappears "
-                "after shutdown. Use it to test profiles before installing Kilimanjaro OS."
+                "after shutdown. Use it to test profiles before installing Kilimanjaro Desktop OS."
             )
             message.setWordWrap(True)
             notice_layout.addWidget(message, 1)
@@ -856,7 +856,7 @@ class WelcomeWindow(QMainWindow):
 
 
 def parse_arguments() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Kilimanjaro OS first-run setup")
+    parser = argparse.ArgumentParser(description="Kilimanjaro Desktop OS first-run setup")
     parser.add_argument("--first-run", action="store_true", help="exit if setup was completed")
     return parser.parse_args()
 
@@ -868,7 +868,7 @@ def main() -> int:
 
     app = QApplication(sys.argv)
     app.setApplicationName("Kilimanjaro Welcome")
-    app.setOrganizationName("Kilimanjaro OS")
+    app.setOrganizationName("Kilimanjaro Desktop OS")
     app.setStyle("Fusion")
     app.setStyleSheet(STYLE)
 

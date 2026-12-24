@@ -1,4 +1,4 @@
-# Kilimanjaro OS development workflow
+# Kilimanjaro Desktop OS development workflow
 
 The source tree stays on the host. Debian-specific build tools run in a privileged Podman or Docker container, while QEMU runs on the host for faster graphics and easier hardware emulation.
 

@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="container footer">
       <Link className="brand" to="/">
         <img src="/brand/kilimanjaro.svg" alt="" />
-        <span>KILIMANJARO OS</span>
+        <span>KILIMANJARO DESKTOP OS</span>
       </Link>
       <p>Made in Tanzania. Built on open source.</p>
       <nav className="footer-links" aria-label="Resources">

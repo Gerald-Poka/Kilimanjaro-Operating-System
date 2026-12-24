@@ -1,5 +1,5 @@
 [Unit]
-Description=Periodically record Kilimanjaro OS network usage
+Description=Periodically record Kilimanjaro Desktop OS network usage
 
 [Timer]
 OnBootSec=2min

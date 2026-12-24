@@ -38,7 +38,7 @@ export default function InstallationSteps() {
           <span>03</span>
           <h3>Explore, then install</h3>
           <p>
-            Boot the live desktop. Open Install Kilimanjaro OS when ready, and
+            Boot the live desktop. Open Install Kilimanjaro Desktop OS when ready, and
             select only your intended virtual disk.
           </p>
         </li>

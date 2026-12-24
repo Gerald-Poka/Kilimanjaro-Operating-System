@@ -10,12 +10,12 @@ export default function Header() {
         <Link
           className="brand"
           to="/"
-          aria-label="Kilimanjaro OS home"
+          aria-label="Kilimanjaro Desktop OS home"
           onClick={() => setOpen(false)}
         >
           <img src="/brand/kilimanjaro.svg" alt="" />
           <span>
-            KILIMANJARO<span className="brand-os"> OS</span>
+            KILIMANJARO<span className="brand-os"> DESKTOP OS</span>
           </span>
         </Link>
         <button

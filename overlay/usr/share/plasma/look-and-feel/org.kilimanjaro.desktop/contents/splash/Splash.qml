@@ -23,7 +23,7 @@ Rectangle {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: logo.bottom
         anchors.topMargin: 18
-        text: "Kilimanjaro OS"
+        text: "Kilimanjaro Desktop OS"
         color: "#f3f1e8"
         font.family: "Inter"
         font.pixelSize: 24

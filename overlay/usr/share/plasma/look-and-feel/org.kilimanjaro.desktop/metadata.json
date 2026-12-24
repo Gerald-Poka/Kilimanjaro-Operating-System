@@ -3,11 +3,11 @@
   "KPlugin": {
     "Authors": [
       {
-        "Name": "Kilimanjaro OS Project"
+        "Name": "Kilimanjaro Desktop OS Project"
       }
     ],
     "Category": "Global Themes (Plasma 6)",
-    "Description": "The reliable, warm and modern Kilimanjaro OS desktop",
+    "Description": "The reliable, warm and modern Kilimanjaro Desktop OS desktop",
     "Id": "org.kilimanjaro.desktop",
     "License": "GPL-3.0-or-later",
     "Name": "Kilimanjaro"

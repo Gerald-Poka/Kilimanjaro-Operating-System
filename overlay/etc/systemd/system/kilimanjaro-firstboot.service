@@ -1,5 +1,5 @@
 [Unit]
-Description=Apply Kilimanjaro OS first-boot defaults
+Description=Apply Kilimanjaro Desktop OS first-boot defaults
 After=NetworkManager.service
 ConditionPathExists=!/var/lib/kilimanjaro/firstboot-complete
 

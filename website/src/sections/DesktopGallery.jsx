@@ -32,7 +32,7 @@ export default function DesktopGallery() {
         </div>
         <img
           src={`/wallpapers/${wallpapers[selected].id}.webp`}
-          alt={`Kilimanjaro OS wallpaper: ${wallpapers[selected].name}`}
+          alt={`Kilimanjaro Desktop OS wallpaper: ${wallpapers[selected].name}`}
           loading="lazy"
         />
         <div className="preview-caption">

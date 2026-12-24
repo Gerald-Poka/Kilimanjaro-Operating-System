@@ -217,7 +217,7 @@ if about.get("author") != "Gerald Ndyamukama":
     raise SystemExit("creator attribution is missing")
 if about.get("email") != "geraldndyamukama39@gmail.com":
     raise SystemExit("creator contact is missing")
-if about.get("name") != "Kilimanjaro OS" or about.get("desktop") != "KDE Plasma":
+if about.get("name") != "Kilimanjaro Desktop OS" or about.get("desktop") != "KDE Plasma":
     raise SystemExit("product identity is incomplete")
 PY
 then

@@ -1,6 +1,6 @@
-# Contributing to Kilimanjaro OS
+# Contributing to Kilimanjaro Desktop OS
 
-Thank you for helping improve Kilimanjaro OS. The project is experimental;
+Thank you for helping improve Kilimanjaro Desktop OS. The project is experimental;
 contributions do not imply that a feature is qualified for a stable release.
 
 ## Propose and submit changes

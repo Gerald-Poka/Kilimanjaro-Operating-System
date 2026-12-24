@@ -1,5 +1,5 @@
 [Unit]
-Description=Record a Kilimanjaro OS network usage snapshot
+Description=Record a Kilimanjaro Desktop OS network usage snapshot
 After=network.target
 
 [Service]

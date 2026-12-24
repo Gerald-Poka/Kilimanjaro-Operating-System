@@ -1,4 +1,4 @@
-# Kilimanjaro OS website
+# Kilimanjaro Desktop OS website
 
 React + Vite, with plain CSS and no external font, analytics or runtime CDN dependency. Existing OS wallpapers and emblem are reused; wallpaper WebP copies are optimized for the web without changing the original OS artwork.
 

@@ -3,12 +3,12 @@
  "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
-  <vendor>Kilimanjaro OS</vendor>
+  <vendor>Kilimanjaro Desktop OS</vendor>
   <vendor_url>https://kilimanjaro-os.org/</vendor_url>
   <icon_name>kilimanjaro-logo</icon_name>
   <action id="org.kilimanjaro.software.install">
     <description>Install a Kilimanjaro software profile</description>
-    <message>Authentication is required to install software for Kilimanjaro OS</message>
+    <message>Authentication is required to install software for Kilimanjaro Desktop OS</message>
     <defaults>
       <allow_any>no</allow_any>
       <allow_inactive>auth_admin</allow_inactive>

@@ -9,7 +9,7 @@ export default function Installation() {
     >
       <p>
         The Calamares graphical installer is available through{" "}
-        <strong>Install Kilimanjaro OS</strong> on the live desktop. The base
+        <strong>Install Kilimanjaro Desktop OS</strong> on the live desktop. The base
         system can be installed without a network connection.
       </p>
       <ol>

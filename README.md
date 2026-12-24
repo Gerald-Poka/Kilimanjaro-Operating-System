@@ -1,4 +1,8 @@
-# Kilimanjaro OS
+# Kilimanjaro Desktop OS
+
+Kilimanjaro OS is the short name for Kilimanjaro Desktop OS. This is an
+independent desktop operating system for PCs. It is not a SIM, telecom, or
+embedded product, and it is not affiliated with Trasna or any SIM-chip vendor.
 
 Project source: [Gerald-Poka/Kilimanjaro-Operating-System](https://github.com/Gerald-Poka/Kilimanjaro-Operating-System).
 Author: Gerald Ndyamukama · geraldndyamukama39@gmail.com.
@@ -8,7 +12,7 @@ and private key material are excluded.
 
 ## Important disclaimer — development software
 
-Kilimanjaro OS is an independent project. This development build is experimental,
+Kilimanjaro Desktop OS is an independent project. This development build is experimental,
 not a certified secure or stable release, and is not recommended for
 mission-critical, safety-critical, or production use.
 
@@ -26,8 +30,9 @@ to work. A checksum or signed Secure Boot chain does not certify the entire OS.
 
 **No guaranteed support:** there is no professional support contract,
 response-time commitment or guaranteed maintenance/security-update schedule.
-Kilimanjaro OS is not affiliated with or endorsed by Debian, KDE, or other
-upstream projects.
+Kilimanjaro Desktop OS is not affiliated with or endorsed by Debian, KDE, or other
+upstream projects. It is also not affiliated with Trasna, Trasna’s Kilimanjaro
+SIM products, or any SIM operating system.
 
 This notice does not limit rights or obligations that cannot lawfully be
 excluded, change component licenses, or guarantee immunity from legal claims.
@@ -59,7 +64,7 @@ with Ubuntu 26.04-class PCs is a target, not a guarantee. Physical testing is
 deferred. Do not install on a primary computer or write to a physical USB
 device without explicit approval and a verified backup.
 
-Kilimanjaro OS is a Debian-based desktop project for Tanzanian schools and
+Kilimanjaro Desktop OS is a Debian-based desktop project for Tanzanian schools and
 offices. Supporting offline use is a design goal, not a claim that offline
 updates or content packs are already available. This repository implements the
 Debian-based path selected in the project blueprint while keeping Kilimanjaro's
